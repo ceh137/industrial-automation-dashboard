@@ -4,10 +4,10 @@ import type { Asset, AssetUpdate } from '@/models'
 import { Edit } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 import { updateAsset } from '@/api'
-import AssetForm from '@/components/dashboard/assets/AssetForm.vue'
+import AssetForm from '@/components/assets/AssetForm.vue'
 import { Button } from '@/components/ui/button'
 import { AssetType } from '@/models'
-import { getAssetStyle } from '@/styles/asset'
+import { getAssetStyle } from '@/styles/asset.ts'
 
 const props = defineProps<{
     asset: Asset

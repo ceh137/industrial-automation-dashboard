@@ -11,7 +11,7 @@ import VChart from 'vue-echarts'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import Skeleton from '@/components/ui/skeleton/Skeleton.vue'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 import { CHART_COLORS } from '@/utils/chart-colors.ts'
 
 const props = defineProps<{

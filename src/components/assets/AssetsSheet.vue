@@ -2,7 +2,7 @@
 import type { Asset } from '@/models'
 import { watch } from 'vue'
 import { getAssets } from '@/api'
-import AssetCard from '@/components/dashboard/assets/AssetCard.vue'
+import AssetCard from '@/components/assets/AssetCard.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import {
     Sheet,
@@ -12,7 +12,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet'
 import { useApiRequest } from '@/composables/useApiRequest.ts'
-import Skeleton from '../../ui/skeleton/Skeleton.vue'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const props = defineProps<{
     siteId: string

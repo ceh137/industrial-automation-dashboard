@@ -2,19 +2,18 @@
 import type { ChartSeries } from '@/composables/useChartOptions.ts'
 import type { Asset } from '@/models'
 import { DateTime, Duration } from 'luxon'
-import {computed, onMounted, onUnmounted, ref} from 'vue'
+import { computed, ref } from 'vue'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
-import AssetFilter from '@/components/dashboard/filters/AssetFilter.vue'
-import CardFilters from '@/components/dashboard/filters/CardFilters.vue'
-import CardTimeRangeSelect from '@/components/dashboard/filters/CardTimeRangeSelect.vue'
+import AssetFilter from '@/components/filters/AssetFilter.vue'
+import CardFilters from '@/components/filters/CardFilters.vue'
+import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import Skeleton from '@/components/ui/skeleton/Skeleton.vue'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 import {
-    useAssetsHeatProductionHistoricalData,
-    useAssetsHeatProductionPlannedData,
-    useAssetsHeatProductionRealtimeData,
-} from '@/composables/useAssetsHeatProduction.ts'
+    useAssetsHeatConsumptionHistoricalData,
+    useAssetsHeatConsumptionPlannedData,
+} from '@/composables/useAssetsHeatConsumption.ts'
 import { getChartColors } from '@/utils/chart-colors.ts'
 
 const props = defineProps<{
@@ -22,8 +21,8 @@ const props = defineProps<{
 }>()
 
 const startDate = ref(DateTime.now().minus(Duration.fromObject({ days: 7 })))
-// so that we show forecast from the start
-const endDate = ref(DateTime.now().plus(Duration.fromObject({ days: 2 })))
+// to enable showing planned consumption
+const endDate = ref(DateTime.now().plus(Duration.fromObject({ days: 5 })))
 
 const selectedAssetNames = ref<string[]>(props.assets.map(a => a.name))
 
@@ -44,31 +43,20 @@ const endDateHistorical = computed(() => {
     return endDate.value
 })
 
-const startDatePlanned = computed(() => {
-    if (startDate.value < now.value) {
-        return now.value
-    }
-    return startDate.value
-})
-
-const endDatePlanned = computed(() => {
-    return endDate.value
-})
-
 const shouldFetchHistorical = computed(() => {
     return startDate.value <= now.value && endDate.value >= startDate.value
 })
 
-const shouldFetchPlanned = computed(() => {
-    return endDate.value >= now.value && startDate.value <= endDate.value
+const shouldFetchForecast = computed(() => {
+    return endDate.value > now.value
 })
 
 const {
-    data: heatProdHistorical,
+    data: heatConsHistorical,
     isLoading: isLoadingHistorical,
     isError: isErrorHistorical,
     errors: errorsHistorical,
-} = useAssetsHeatProductionHistoricalData(
+} = useAssetsHeatConsumptionHistoricalData(
     props.assets,
     startDateHistorical,
     endDateHistorical,
@@ -76,28 +64,17 @@ const {
 )
 
 const {
-    data: heatProdPlanned,
-    isLoading: isLoadingPlanned,
-    isError: isErrorPlanned,
-    errors: errorsPlanned,
-} = useAssetsHeatProductionPlannedData(
+    data: heatConsForecast,
+    isLoading: isLoadingForecast,
+    isError: isErrorForecast,
+    errors: errorsForecast,
+} = useAssetsHeatConsumptionPlannedData(
     props.assets,
-    startDatePlanned,
-    endDatePlanned,
-    { enabled: shouldFetchPlanned },
+    { enabled: shouldFetchForecast },
 )
 
-const {
-    data: heatProdRealtime,
-    refetch: refreshRealtimeHeatProduction,
-    isError: isErrorRealtime,
-    errors: errorsRealtime,
-} = useAssetsHeatProductionRealtimeData(
-    props.assets,
-)
-
-const isLoading = computed(() => isLoadingHistorical.value || isLoadingPlanned.value)
-const hasError = computed(() => isErrorHistorical.value || isErrorPlanned.value || isErrorRealtime.value)
+const isLoading = computed(() => isLoadingHistorical.value || isLoadingForecast.value)
+const hasError = computed(() => isErrorHistorical.value || isErrorForecast.value)
 
 const errors = computed(() => {
     const errorList = []
@@ -107,14 +84,9 @@ const errors = computed(() => {
         errorList.push(historicalErrors[0])
     }
 
-    const plannedErrors = Object.values(errorsPlanned.value || {})
-    if (plannedErrors.length > 0) {
-        errorList.push(plannedErrors[0])
-    }
-
-    const realtimeErrors = Object.values(errorsRealtime.value || {})
-    if (realtimeErrors.length > 0) {
-        errorList.push(realtimeErrors[0])
+    const forecastErrors = Object.values(errorsForecast.value || {})
+    if (forecastErrors.length > 0) {
+        errorList.push(forecastErrors[0])
     }
 
     return errorList
@@ -122,12 +94,12 @@ const errors = computed(() => {
 
 const colors = getChartColors()
 
-const heatProductionSeries = computed<ChartSeries[]>(() => {
+const heatConsumptionSeries = computed<ChartSeries[]>(() => {
     const historicalSeries = filteredAssets.value
         .map((asset) => {
-            const assetData = heatProdHistorical.value[asset.id]
+            const assetData = heatConsHistorical.value[asset.id]
 
-            if (!assetData || assetData.data_points.length === 0) {
+            if (!assetData || assetData.consumption.length === 0) {
                 return null
             }
 
@@ -135,7 +107,7 @@ const heatProductionSeries = computed<ChartSeries[]>(() => {
 
             return {
                 name: asset.name,
-                data: assetData.data_points,
+                data: assetData.consumption,
                 type: 'line' as const,
                 lineStyle: 'solid' as const,
                 color: colors[originalIndex % colors.length],
@@ -143,19 +115,19 @@ const heatProductionSeries = computed<ChartSeries[]>(() => {
         })
         .filter((series): series is NonNullable<typeof series> => series !== null)
 
-    const plannedSeries = filteredAssets.value
+    const forecastSeries = filteredAssets.value
         .map((asset) => {
-            const assetData = heatProdPlanned.value[asset.id]
+            const assetData = heatConsForecast.value[asset.id]
 
-            if (!assetData || assetData.data_points.length === 0) {
+            if (!assetData || assetData.forecast.length === 0) {
                 return null
             }
 
             const originalIndex = props.assets.findIndex(a => a.id === asset.id)
 
             return {
-                name: `${asset.name} (Planned)`,
-                data: assetData.data_points,
+                name: `${asset.name} (Forecast)`,
+                data: assetData.forecast,
                 type: 'line' as const,
                 lineStyle: 'dashed' as const,
                 color: colors[originalIndex % colors.length],
@@ -163,17 +135,7 @@ const heatProductionSeries = computed<ChartSeries[]>(() => {
         })
         .filter((series): series is NonNullable<typeof series> => series !== null)
 
-    return [...historicalSeries, ...plannedSeries]
-})
-const interval = ref()
-onMounted(() => {
-    interval.value = setInterval(() => {
-        refreshRealtimeHeatProduction()
-    }, 5 * 1000)
-})
-
-onUnmounted(() => {
-    clearInterval(interval.value)
+    return [...historicalSeries, ...forecastSeries]
 })
 </script>
 
@@ -182,8 +144,8 @@ onUnmounted(() => {
         <CardHeader>
             <div class="flex items-start justify-between gap-4">
                 <div class="flex-1">
-                    <CardTitle>Heat Production</CardTitle>
-                    <CardDescription>Production across all assets</CardDescription>
+                    <CardTitle>Heat Consumption</CardTitle>
+                    <CardDescription>Consumption across all assets</CardDescription>
                 </div>
 
                 <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
@@ -197,33 +159,19 @@ onUnmounted(() => {
                 <ApiErrorAlert v-for="(error, index) in errors" :key="index" :error="error" />
             </div>
 
-            <div v-if="!isErrorRealtime" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div v-for="asset in filteredAssets" :key="asset.id" class="p-4 rounded-lg border bg-card">
-                    <div class="text-xs text-muted-foreground mb-1">
-                        {{ asset.name }}
-                    </div>
-                    <div class="text-2xl font-bold">
-                        {{ heatProdRealtime[asset.id]?.value ?? "--" }}
-                    </div>
-                    <div class="text-xs text-muted-foreground">
-                        {{ heatProdRealtime[asset.id]?.unit ?? "--" }}
-                    </div>
-                </div>
-            </div>
-
-            <Skeleton v-if="isLoading" class="w-full h-[420px]" />
+            <Skeleton v-else-if="isLoading" class="w-full h-[420px]" />
 
             <div v-else-if="assets.length === 0" class="flex items-center justify-center h-[420px] text-muted-foreground">
                 <div class="text-center">
                     <p class="text-sm">
-                        No heat production assets available
+                        No heat consumption assets available
                     </p>
                 </div>
             </div>
 
             <TimeSeriesChart
-                v-else-if="!isErrorHistorical && !isErrorPlanned"
-                :series="heatProductionSeries"
+                v-else-if="!isErrorHistorical"
+                :series="heatConsumptionSeries"
                 y-axis-label="MW"
                 height="420px"
                 :show-legend="true"

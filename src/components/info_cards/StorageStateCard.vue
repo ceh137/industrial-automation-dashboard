@@ -2,7 +2,7 @@
 import type { Asset } from '@/models/models.ts'
 import { DateTime, Duration } from 'luxon'
 import { computed, ref } from 'vue'
-import StorageStateCardTab from '@/components/dashboard/info_cards/StorageStateCardTab.vue'
+import StorageStateCardTab from '@/components/info_cards/StorageStateCardTab.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
