@@ -1,34 +1,34 @@
-import { ResultAsync } from "neverthrow";
-import type { ApiError } from "./errors";
-import { apiRequest } from "./core";
+import type { ResultAsync } from 'neverthrow'
+import type { ApiError } from './errors'
 import type {
-  AssetListResponseDTO,
-  AssetDTO,
-} from "@/models/api-dtos";
+    AssetDTO,
+    AssetListResponseDTO,
+} from '@/models/api-dtos'
 import type {
-  AssetListResponse,
-  Asset,
-  AssetUpdate,
-} from "@/models/models";
+    Asset,
+    AssetListResponse,
+    AssetUpdate,
+} from '@/models/models'
 import {
-  mapAssetListResponse,
-  mapAsset,
-} from "@/models/mappers";
+    mapAsset,
+    mapAssetListResponse,
+} from '@/models/mappers'
+import { apiRequest } from './core'
 
 export function getAssets(
-  siteId?: string | null
+    siteId?: string | null,
 ): ResultAsync<AssetListResponse, ApiError> {
-  return apiRequest<AssetListResponseDTO>("/assets", {
-    query: siteId ? { site_id: siteId } : undefined,
-  }).map(mapAssetListResponse);
+    return apiRequest<AssetListResponseDTO>('/assets', {
+        query: siteId ? { site_id: siteId } : undefined,
+    }).map(mapAssetListResponse)
 }
 
 export function updateAsset(
-  assetId: string,
-  updateData: AssetUpdate
+    assetId: string,
+    updateData: AssetUpdate,
 ): ResultAsync<Asset, ApiError> {
-  return apiRequest<AssetDTO>(`/assets/${assetId}`, {
-    method: "PATCH",
-    body: updateData,
-  }).map(mapAsset);
+    return apiRequest<AssetDTO>(`/assets/${assetId}`, {
+        method: 'PATCH',
+        body: updateData,
+    }).map(mapAsset)
 }

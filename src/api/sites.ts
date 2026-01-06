@@ -1,28 +1,27 @@
-import { ResultAsync } from "neverthrow";
-import type { ApiError } from "./errors";
-import { apiRequest } from "./core";
+import type { ResultAsync } from 'neverthrow'
+import type { ApiError } from './errors'
 import type {
-  SiteListResponseDTO,
-  SiteDetailResponseDTO,
-} from "@/models/api-dtos";
+    SiteDetailResponseDTO,
+    SiteListResponseDTO,
+} from '@/models/api-dtos'
 import type {
-  SiteListResponse,
-  SiteDetailResponse,
-} from "@/models/models";
+    SiteDetailResponse,
+    SiteListResponse,
+} from '@/models/models'
 import {
-  mapSiteListResponse,
-  mapSiteDetailResponse,
-} from "@/models/mappers";
-
+    mapSiteDetailResponse,
+    mapSiteListResponse,
+} from '@/models/mappers'
+import { apiRequest } from './core'
 
 export function getSites(): ResultAsync<SiteListResponse, ApiError> {
-  return apiRequest<SiteListResponseDTO>("/sites").map(mapSiteListResponse);
+    return apiRequest<SiteListResponseDTO>('/sites').map(mapSiteListResponse)
 }
 
 export function getSiteDetail(
-  siteId: string
+    siteId: string,
 ): ResultAsync<SiteDetailResponse, ApiError> {
-  return apiRequest<SiteDetailResponseDTO>(`/sites/${siteId}`).map(
-    mapSiteDetailResponse
-  );
+    return apiRequest<SiteDetailResponseDTO>(`/sites/${siteId}`).map(
+        mapSiteDetailResponse,
+    )
 }

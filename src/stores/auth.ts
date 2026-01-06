@@ -1,17 +1,17 @@
-import {ref, watch} from "vue";
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
+import { ref, watch } from 'vue'
 
 export const useAuthStore = defineStore('auth', () => {
     const token = ref<string | null>(null)
 
     watch(token, (val) => {
-        if (token.value == val) {
+        if (token.value === val) {
             return
         }
 
         if (val == null) {
             localStorage.removeItem('token')
-            return;
+            return
         }
 
         localStorage.setItem('token', val)
