@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChartSeries } from '@/composables/useChartOptions.ts'
+import { useBreakpoints } from '@vueuse/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import {
     DataZoomComponent,
@@ -30,6 +31,14 @@ const props = withDefaults(
     },
 )
 
+const breakpoints = useBreakpoints({
+    sm: 640,
+    md: 768,
+    lg: 1024,
+})
+
+const isMobile = breakpoints.smaller('sm')
+
 use([
     CanvasRenderer,
     LineChart,
@@ -44,7 +53,7 @@ use([
 const seriesRef = computed(() => props.series)
 const titleRef = computed(() => props.title)
 const yAxisLabelRef = computed(() => props.yAxisLabel)
-const showLegendRef = computed(() => props.showLegend)
+const showLegendRef = computed(() => props.showLegend && !isMobile.value)
 const enableZoomRef = computed(() => props.enableZoom)
 
 const { options } = useChartOptions({

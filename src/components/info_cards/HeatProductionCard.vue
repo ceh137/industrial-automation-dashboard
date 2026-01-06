@@ -2,20 +2,20 @@
 import type { ChartSeries } from '@/composables/useChartOptions.ts'
 import type { Asset } from '@/models'
 import { DateTime, Duration } from 'luxon'
-import {computed, onMounted, onUnmounted, ref} from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
+import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import AssetFilter from '@/components/filters/AssetFilter.vue'
 import CardFilters from '@/components/filters/CardFilters.vue'
 import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
-import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import Skeleton from '../ui/skeleton/Skeleton.vue'
 import {
     useAssetsHeatProductionHistoricalData,
     useAssetsHeatProductionPlannedData,
     useAssetsHeatProductionRealtimeData,
 } from '@/composables/useAssetsHeatProduction.ts'
 import { getChartColors } from '@/utils/chart-colors.ts'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const props = defineProps<{
     assets: Asset[]
@@ -180,16 +180,18 @@ onUnmounted(() => {
 <template>
     <Card>
         <CardHeader>
-            <div class="flex items-start justify-between gap-4">
-                <div class="flex-1">
+            <div class="flex items-start justify-between gap-2 sm:gap-4">
+                <div class="flex-1 min-w-0">
                     <CardTitle>Heat Production</CardTitle>
                     <CardDescription>Production across all assets</CardDescription>
                 </div>
 
-                <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
-                <CardFilters>
-                    <AssetFilter v-model="selectedAssetNames" :assets="assets" />
-                </CardFilters>
+                <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
+                    <CardFilters>
+                        <AssetFilter v-model="selectedAssetNames" :assets="assets" />
+                    </CardFilters>
+                </div>
             </div>
         </CardHeader>
         <CardContent>
@@ -197,12 +199,12 @@ onUnmounted(() => {
                 <ApiErrorAlert v-for="(error, index) in errors" :key="index" :error="error" />
             </div>
 
-            <div v-if="!isErrorRealtime" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div v-for="asset in filteredAssets" :key="asset.id" class="p-4 rounded-lg border bg-card">
+            <div v-if="!isErrorRealtime" class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 mb-4 sm:mb-6">
+                <div v-for="asset in filteredAssets" :key="asset.id" class="p-2 sm:p-4 rounded-lg border bg-card">
                     <div class="text-xs text-muted-foreground mb-1">
                         {{ asset.name }}
                     </div>
-                    <div class="text-2xl font-bold">
+                    <div class="text-xl sm:text-2xl font-bold">
                         {{ heatProdRealtime[asset.id]?.value ?? "--" }}
                     </div>
                     <div class="text-xs text-muted-foreground">

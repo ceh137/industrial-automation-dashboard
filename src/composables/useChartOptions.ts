@@ -254,27 +254,27 @@ export function useChartOptions(config: {
                     symbol: 'circle',
                     showSymbol: false,
                     areaStyle: series.type === 'area'
-                            ? {
-                                    opacity: 0.2,
-                                }
-                            : undefined,
-                                emphasis: {
-                                    focus: 'series' as const,
-                                    itemStyle: {
-                                        borderWidth: 2,
-                                        borderColor: '#fff',
-                                    },
-                                    lineStyle: {
-                                        width: 3,
-                                    },
-                                    areaStyle:
+                        ? {
+                                opacity: 0.2,
+                            }
+                        : undefined,
+                    emphasis: {
+                        focus: 'series' as const,
+                        itemStyle: {
+                            borderWidth: 2,
+                            borderColor: '#fff',
+                        },
+                        lineStyle: {
+                            width: 3,
+                        },
+                        areaStyle:
                           series.type === 'area'
                               ? {
                                       opacity: 0.2,
                                   }
                               : undefined,
-                                },
-                            }
+                    },
+                }
             }),
         }
     })

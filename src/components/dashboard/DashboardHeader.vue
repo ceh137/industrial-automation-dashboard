@@ -36,22 +36,23 @@ function openAssetsSheet() {
                     All Sites
                 </router-link>
             </div>
-            <Skeleton v-if="isLoading" class="h-9 w-96 mb-2" />
-            <h1 v-else class="text-3xl font-bold">
+            <Skeleton v-if="isLoading" class="h-8 sm:h-9 w-full max-w-xs mb-2" />
+            <h1 v-else class="text-2xl sm:text-3xl font-bold">
                 {{ site?.name }}
             </h1>
-            <Skeleton v-if="isLoading" class="h-5 w-80" />
+            <Skeleton v-if="isLoading" class="h-4 sm:h-5 w-full max-w-xs" />
             <p v-else class="text-muted-foreground mt-1">
                 Real-time monitoring and control
             </p>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <Button variant="outline" size="icon" @click="onRefresh">
                 <RotateCcw />
             </Button>
-            <Button variant="outline" @click="openAssetsSheet">
-                <Container /> Assets
+            <Button variant="outline" size="sm" @click="openAssetsSheet">
+                <Container class="sm:mr-2" />
+                <span class="hidden sm:inline">Assets</span>
             </Button>
         </div>
     </div>

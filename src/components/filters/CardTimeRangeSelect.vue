@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DateValue } from '@internationalized/date'
-import { Calendar } from 'lucide-vue-next'
+import { Calendar, Clock } from 'lucide-vue-next'
 import { DateTime, Duration } from 'luxon'
 import { computed, ref } from 'vue'
 import { Button } from '@/components/ui/button'
@@ -14,6 +14,7 @@ const endDate = defineModel<DateTime>('endDate', { required: true })
 
 const selectedPreset = ref<TimePreset>('7d')
 const showCustomPicker = ref(false)
+const showMobileDropdown = ref(false)
 const dateRange = ref<{ start: DateValue, end: DateValue }>()
 
 const customButtonLabel = computed(() => {
@@ -24,6 +25,21 @@ const customButtonLabel = computed(() => {
     const start = startDate.value.toFormat('MMM dd')
     const end = endDate.value.toFormat('MMM dd')
     return `${start} - ${end}`
+})
+
+const mobileLabel = computed(() => {
+    switch (selectedPreset.value) {
+        case '24h':
+            return 'Last 24h'
+        case '7d':
+            return 'Last 7d'
+        case '30d':
+            return 'Last 30d'
+        case 'custom':
+            return customButtonLabel.value
+        default:
+            return 'Last 7d'
+    }
 })
 
 function selectPreset(preset: TimePreset) {
@@ -69,7 +85,46 @@ function applyCustomRange() {
 </script>
 
 <template>
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="sm:hidden">
+        <Popover v-model:open="showMobileDropdown">
+            <PopoverTrigger as-child>
+                <Button variant="outline" size="sm">
+                    <Clock class="w-4 h-4 mr-1" />
+                    {{ mobileLabel }}
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent class="w-56" align="end">
+                <div class="space-y-2">
+                    <Button
+                        :variant="selectedPreset === '24h' ? 'default' : 'ghost'"
+                        size="sm"
+                        class="w-full justify-start"
+                        @click="selectPreset('24h'); showMobileDropdown = false"
+                    >
+                        Last 24h
+                    </Button>
+                    <Button
+                        :variant="selectedPreset === '7d' ? 'default' : 'ghost'"
+                        size="sm"
+                        class="w-full justify-start"
+                        @click="selectPreset('7d'); showMobileDropdown = false"
+                    >
+                        Last 7d
+                    </Button>
+                    <Button
+                        :variant="selectedPreset === '30d' ? 'default' : 'ghost'"
+                        size="sm"
+                        class="w-full justify-start"
+                        @click="selectPreset('30d'); showMobileDropdown = false"
+                    >
+                        Last 30d
+                    </Button>
+                </div>
+            </PopoverContent>
+        </Popover>
+    </div>
+
+    <div class="hidden sm:flex flex-wrap items-center gap-2">
         <Button
             :variant="selectedPreset === '24h' ? 'default' : 'outline'"
             size="sm"

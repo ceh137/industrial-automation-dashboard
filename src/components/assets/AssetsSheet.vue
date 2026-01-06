@@ -49,7 +49,7 @@ function onAssetUpdated(asset: Asset) {
 
 <template>
     <Sheet v-model:open="open">
-        <SheetContent side="right" class="min-w-[600px]">
+        <SheetContent side="right" class="w-full sm:min-w-[600px] sm:max-w-2xl">
             <SheetHeader>
                 <SheetTitle>Assets</SheetTitle>
                 <SheetDescription>

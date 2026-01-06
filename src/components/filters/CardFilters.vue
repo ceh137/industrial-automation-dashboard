@@ -11,12 +11,12 @@ const open = ref(false)
     <Popover v-model:open="open">
         <PopoverTrigger as-child>
             <Button variant="outline" size="sm">
-                <ListFilter class="w-4 h-4 mr-1" />
-                Filters
+                <ListFilter class="w-4 h-4 sm:mr-1" />
+                <span class="hidden sm:inline">Filters</span>
             </Button>
         </PopoverTrigger>
 
-        <PopoverContent class="w-96" align="end">
+        <PopoverContent class="w-80 sm:w-96" align="end">
             <div class="space-y-4">
                 <div class="font-medium text-sm">
                     Filters

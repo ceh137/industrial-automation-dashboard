@@ -11,8 +11,8 @@ import VChart from 'vue-echarts'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import Skeleton from '../ui/skeleton/Skeleton.vue'
 import { CHART_COLORS } from '@/utils/chart-colors.ts'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const props = defineProps<{
     storageState: StorageState
@@ -181,7 +181,7 @@ const historicalSeries = computed<ChartSeries[]>(() => {
         </Alert>
 
         <div class="flex justify-center">
-            <VChart :option="gaugeOption" style="height: 250px; width: 250px" autoresize />
+            <VChart :option="gaugeOption" style="height: 250px; width: 100%" autoresize />
         </div>
 
         <div class="flex flex-col justify-center">

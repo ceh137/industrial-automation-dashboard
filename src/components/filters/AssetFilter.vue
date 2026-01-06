@@ -44,6 +44,7 @@ watch(searchTerm, (f) => {
 
 <template>
     <div class="space-y-2">
+        <!-- eslint-disable-next-line vue-a11y/label-has-for -->
         <Label class="text-sm font-medium" for="asset-selector">Assets</Label>
         <Popover v-model:open="openAssetSelector">
             <ListboxRoot v-model="selectedAssetNames" highlight-on-hover multiple>

@@ -1,4 +1,4 @@
-# Take-home assignment 
+# Take-home assignment
 
 Frontend: Industrial Automation Dashboard
 
@@ -9,7 +9,7 @@ Author: Arsenii Baibakov
   * Framework choice
   * Packages used
   * Structure
-* Functionality  
+* Functionality
 * API layer and Models
   * DTOs and Models
   * API error handling
@@ -20,7 +20,7 @@ Author: Arsenii Baibakov
 
 ## Overview
 
-This application is a dashboard for industrial automation. 
+This application is a dashboard for industrial automation.
 It allows user to get insights into data coming from industrial equipment.
 
 **Goals I tried to achieve:**
@@ -39,7 +39,7 @@ I chose **Vue.js** with the Composition API for the following reasons:
 
 ### Packages
 
-I'm very selective about dependencies in my production projects, as each package is a bundle size and maintenance overhead, not even mentioning potential security risks. 
+I'm very selective about dependencies in my production projects, as each package is a bundle size and maintenance overhead, not even mentioning potential security risks.
 So every package included here has a clear mission and is actively maintained.
 
 #### Vue Router, Pinia
@@ -56,7 +56,7 @@ Was selected for this project because it can handle millions of data points, whi
 Probably no need to introduce these. Go-to solutions for the majority of projects out there - great tools.
 
 #### VeeValidate & Zod
-Form handling always requires a lot of work, especially correctly implemented validation. 
+Form handling always requires a lot of work, especially correctly implemented validation.
 Combination of these two libraries makes this a breeze while not adding any constraints.
 Was used in AssetForm.vue component to handle form validation.
 
@@ -69,7 +69,6 @@ It's a modern wrapper of `fetch` with interceptor supports and better error hand
 
 #### neverthrow
 JavaScript has no typed errors, and when project grow it can become a burden. This package makes error handling explicit, type-safe and removes Exceptions.
-
 
 ## Project Structure
 
@@ -97,21 +96,21 @@ Five information cards displaying all the information:
 * Electricity Prices
 
 #### Data visualizations
-Time series lines charts and bar charts capable of handling millions data points. 
+Time series lines charts and bar charts capable of handling millions data points.
 Allows for zooming, scrolling, hiding lines and exploring the data in a convenient way.
 
 #### Filtering
-Each card is equipped with filters, be it assets, dates or others. 
+Each card is equipped with filters, be it assets, dates or others.
 This allows the user to remove clutter from view and focus on what matters for him.
 
 #### Assets CRUD (RU actually - Retrieve and Update)
-Functionality to view and update assets (in a sheet/drawer). 
+Functionality to view and update assets (in a sheet/drawer).
 Full data validation, error handling from API and focus on UX.
 
 ## API layer & Models
 
-Api layer was implemented with separation of concerns in mind. 
-Module per each domain (assets.ts, heat-production.ts, storage.ts) 
+Api layer was implemented with separation of concerns in mind.
+Module per each domain (assets.ts, heat-production.ts, storage.ts)
 with shared `ofetch` instance configured with base URL and auth interceptor.
 
 DTOs (Data Transfer Objects) are also separated from Models, uncoupling frontend from API and allowing for ease of use and quick refactor.
@@ -126,7 +125,7 @@ Ofetch global configuration makes use of auth token (here we don't use it but i 
 
 ## Composables
 
-These guys make code reusable throughout the app, also good for business logic encapsulation. 
+These guys make code reusable throughout the app, also good for business logic encapsulation.
 Usually you want to get rid of complex logic in components - and you move it into composables.
 
 Their names start with 'use'.
@@ -193,7 +192,6 @@ npm run preview
 
 Starts Vite prod server on `localhost:4173`
 
-
 ### Option 2: Development Setup
 
 #### Prerequisites
@@ -222,16 +220,3 @@ VITE_APP_BASE_URL=http://localhost:8000
 ### Backend Requirements
 
 The application expects a FastAPI backend running on the specified base URL
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -4,17 +4,17 @@ import type { Asset } from '@/models'
 import { DateTime, Duration } from 'luxon'
 import { computed, ref } from 'vue'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
+import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import AssetFilter from '@/components/filters/AssetFilter.vue'
 import CardFilters from '@/components/filters/CardFilters.vue'
 import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
-import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import Skeleton from '../ui/skeleton/Skeleton.vue'
 import {
     useAssetsHeatConsumptionHistoricalData,
     useAssetsHeatConsumptionPlannedData,
 } from '@/composables/useAssetsHeatConsumption.ts'
 import { getChartColors } from '@/utils/chart-colors.ts'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const props = defineProps<{
     assets: Asset[]
@@ -142,16 +142,18 @@ const heatConsumptionSeries = computed<ChartSeries[]>(() => {
 <template>
     <Card>
         <CardHeader>
-            <div class="flex items-start justify-between gap-4">
-                <div class="flex-1">
+            <div class="flex items-start justify-between gap-2 sm:gap-4">
+                <div class="flex-1 min-w-0">
                     <CardTitle>Heat Consumption</CardTitle>
                     <CardDescription>Consumption across all assets</CardDescription>
                 </div>
 
-                <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
-                <CardFilters>
-                    <AssetFilter v-model="selectedAssetNames" :assets="assets" />
-                </CardFilters>
+                <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
+                    <CardFilters>
+                        <AssetFilter v-model="selectedAssetNames" :assets="assets" />
+                    </CardFilters>
+                </div>
             </div>
         </CardHeader>
         <CardContent>

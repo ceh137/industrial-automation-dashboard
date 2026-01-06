@@ -5,14 +5,14 @@ import { DateTime, Duration } from 'luxon'
 import { computed, onMounted, ref, watch } from 'vue'
 import { getPlannedStorageChargeDischarge, getStorageChargeDischarge } from '@/api'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
+import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import CardFilters from '@/components/filters/CardFilters.vue'
 import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
-import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import Skeleton from '../ui/skeleton/Skeleton.vue'
 import { useApiRequest } from '@/composables/useApiRequest.ts'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const props = defineProps<{
     assets: Asset[]
@@ -65,7 +65,7 @@ const {
     refetch: refetchHistorical,
 } = useApiRequest(
     () => getStorageChargeDischarge(
-        selectedAsset.value?.id || "",
+        selectedAsset.value?.id || '',
         startDateHistorical.value,
         endDateHistorical.value,
     ),
@@ -80,7 +80,7 @@ const {
     refetch: refetchPlanned,
 } = useApiRequest(
     () => getPlannedStorageChargeDischarge(
-        selectedAsset.value?.id || "",
+        selectedAsset.value?.id || '',
         startDatePlanned.value,
         endDatePlanned.value,
     ),
@@ -188,28 +188,31 @@ const chargeDischargeChartSeries = computed<ChartSeries[]>(() => {
 <template>
     <Card>
         <CardHeader>
-            <div class="flex items-start justify-between gap-4">
-                <div class="flex-1">
+            <div class="flex items-start justify-between gap-2 sm:gap-4">
+                <div class="flex-1 min-w-0">
                     <CardTitle>Storage Charge/Discharge</CardTitle>
                     <CardDescription>Charging and discharging activity</CardDescription>
                 </div>
 
-                <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
-                <CardFilters>
-                    <div class="space-y-2">
-                        <Label class="text-sm font-medium" for="asset-selector">Asset</Label>
-                        <Select id="asset-selector" v-model="selectedAssetName">
-                            <SelectTrigger class="w-full">
-                                <SelectValue placeholder="Select asset" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem v-for="asset in assets" :key="asset.id" :value="asset.name">
-                                    {{ asset.name }}
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </CardFilters>
+                <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
+                    <CardFilters>
+                        <div class="space-y-2">
+                            <!-- eslint-disable-next-line vue-a11y/label-has-for -->
+                            <Label class="text-sm font-medium" for="asset-selector">Asset</Label>
+                            <Select id="asset-selector" v-model="selectedAssetName">
+                                <SelectTrigger class="w-full">
+                                    <SelectValue placeholder="Select asset" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem v-for="asset in assets" :key="asset.id" :value="asset.name">
+                                        {{ asset.name }}
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </CardFilters>
+                </div>
             </div>
         </CardHeader>
         <CardContent>

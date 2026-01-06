@@ -4,12 +4,12 @@ import { DateTime, Duration } from 'luxon'
 import { computed, ref, watch } from 'vue'
 import { getElectricityPrices } from '@/api'
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
-import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
+import CardTimeRangeSelect from '@/components/filters/CardTimeRangeSelect.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import Skeleton from '../ui/skeleton/Skeleton.vue'
 import { useApiRequest } from '@/composables/useApiRequest.ts'
 import { CHART_COLORS } from '@/utils/chart-colors.ts'
+import Skeleton from '../ui/skeleton/Skeleton.vue'
 
 const startDate = ref(DateTime.now().minus(Duration.fromObject({ days: 7 })))
 const endDate = ref(DateTime.now())
@@ -64,13 +64,15 @@ watch([startDate, endDate], () => {
 <template>
     <Card>
         <CardHeader>
-            <div class="flex items-start justify-between gap-4">
-                <div class="flex-1">
+            <div class="flex items-start justify-between gap-2 sm:gap-4">
+                <div class="flex-1 min-w-0">
                     <CardTitle>Electricity Price</CardTitle>
                     <CardDescription>Market price over time</CardDescription>
                 </div>
 
-                <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
+                <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <CardTimeRangeSelect v-model:start-date="startDate" v-model:end-date="endDate" />
+                </div>
             </div>
         </CardHeader>
         <CardContent>

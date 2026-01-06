@@ -3,13 +3,13 @@ import type { Asset } from '@/models'
 import { computed, ref } from 'vue'
 import { getSiteDetail } from '@/api'
 import AssetsSheet from '@/components/assets/AssetsSheet.vue'
+import DashboardHeader from '@/components/dashboard/DashboardHeader.vue'
+import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import ElectricityPriceCard from '@/components/info_cards/ElectricityPriceCard.vue'
 import HeatConsumptionCard from '@/components/info_cards/HeatConsumptionCard.vue'
 import HeatProductionCard from '@/components/info_cards/HeatProductionCard.vue'
 import StorageChargeDischargeCard from '@/components/info_cards/StorageChargeDischargeCard.vue'
 import StorageStateCard from '@/components/info_cards/StorageStateCard.vue'
-import DashboardHeader from '@/components/dashboard/DashboardHeader.vue'
-import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import AppContainer from '@/components/layout/AppContainer.vue'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useApiRequest } from '@/composables/useApiRequest.ts'
@@ -60,7 +60,7 @@ const heatConsumingAssets = computed(() => {
 <template>
     <AppContainer>
         <!-- Dashboard Content -->
-        <div class="space-y-6">
+        <div class="space-y-3 sm:space-y-6">
             <DashboardHeader
                 :is-loading="isSiteLoading"
                 :site="siteData?.site"
@@ -74,28 +74,28 @@ const heatConsumingAssets = computed(() => {
                 <ApiErrorAlert :error="siteError" />
             </div>
 
-            <div v-if="!isSiteError" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="col-span-2">
+            <div v-if="!isSiteError" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+                <div class="md:col-span-2">
                     <Skeleton v-if="isSiteLoading" class="h-[660px] w-full" />
                     <HeatProductionCard v-else :assets="heatProducingAssets" />
                 </div>
 
-                <div class="row-span-2">
+                <div class="md:row-span-2">
                     <Skeleton v-if="isSiteLoading" class="h-full w-full" />
                     <StorageStateCard v-else :assets="storageAssets" />
                 </div>
 
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <Skeleton v-if="isSiteLoading" class="h-[540px] w-full" />
                     <HeatConsumptionCard v-else :assets="heatConsumingAssets" />
                 </div>
 
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <Skeleton v-if="isSiteLoading" class="h-[540px] w-full" />
                     <ElectricityPriceCard v-else />
                 </div>
 
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <Skeleton v-if="isSiteLoading" class="h-[540px] w-full" />
                     <StorageChargeDischargeCard v-else :assets="storageAssets" />
                 </div>
