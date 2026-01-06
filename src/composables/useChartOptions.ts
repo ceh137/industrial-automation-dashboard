@@ -14,6 +14,8 @@ export interface ChartSeries {
   type?: 'line' | 'bar' | 'area';
   lineStyle?: 'solid' | 'dashed';
   color?: string;
+  stack?: string;
+  barGap?: string;
 }
 
 export function useChartOptions(config: {
@@ -226,7 +228,7 @@ export function useChartOptions(config: {
           },
         },
       },
-      series: seriesData.map((series) => {
+      series: seriesData.map((series, index) => {
         // Convert 'area' to 'line' since ECharts doesn't have 'area' type
         const chartType = series.type === 'area' ? 'line' : (series.type || 'line');
 
@@ -235,6 +237,10 @@ export function useChartOptions(config: {
           type: chartType as 'line' | 'bar',
           data: series.data.map((d) => [d.timestamp.toMillis(), d.value]),
           smooth: true,
+          stack: series.stack,
+          barGap: series.barGap !== undefined ? series.barGap : (index === 0 && chartType === 'bar' ? '-100%' : undefined),
+          barWidth: chartType === 'bar' ? '60%' : undefined,
+          barMaxWidth: chartType === 'bar' ? 50 : undefined,
           lineStyle: {
             width: 2.5,
             type: (series.lineStyle || 'solid') as 'solid' | 'dashed',

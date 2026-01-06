@@ -18,7 +18,7 @@
         </Card>
       </div>
 
-      <ApiErrorAlert v-if="isError" :error />
+      <ApiErrorAlert v-else-if="isError" :error />
 
       <div
         v-else-if="data && data.sites.length > 0"
@@ -27,7 +27,7 @@
         <SiteCard v-for="site in data.sites" :key="site.id" :site="site" />
       </div>
 
-      <div v-else class="text-center py-12">
+      <div v-else-if="!isLoading" class="text-center py-12">
         <p class="text-muted-foreground">No sites available</p>
       </div>
     </div>
@@ -41,6 +41,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {useApiRequest} from "@/composables/useApiRequest.ts";
 import {getSites} from "@/api";
 import ApiErrorAlert from "@/components/errors/ApiErrorAlert.vue";
+import SiteCard from '@/components/sites/SiteCard.vue';
 
 const {
   isLoading,

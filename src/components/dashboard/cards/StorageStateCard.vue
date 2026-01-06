@@ -14,6 +14,8 @@
           <div class="flex justify-center">
             <Skeleton class="h-[250px] w-[250px] rounded-full" />
           </div>
+          <Skeleton v-if="isHistoricalLoading" class="w-full h-[400px]" />
+
           <div class="space-y-2">
             <Skeleton class="h-4 w-full" />
             <Skeleton class="h-4 w-full" />

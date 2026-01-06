@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import CardTimeRangeSelect from "@/components/dashboard/cards/CardTimeRangeSelect.vue";
+import CardTimeRangeSelect from "@/components/dashboard/filters/CardTimeRangeSelect.vue";
 import CardFilters from "@/components/dashboard/filters/CardFilters.vue";
 import AssetFilter from "@/components/dashboard/filters/AssetFilter.vue";
 import {computed, onMounted, ref} from "vue";

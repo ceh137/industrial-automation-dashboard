@@ -28,8 +28,18 @@
         </div>
 
         <div class="col-span-2">
-          <Skeleton v-if="isSiteLoading" class="h-full w-full"/>
-          <HeatConsumptionCard v-else :assets="storageAssets" />
+          <Skeleton v-if="isSiteLoading" class="h-[540px] w-full"/>
+          <HeatConsumptionCard v-else :assets="heatConsumingAssets" />
+        </div>
+
+        <div class="col-span-2">
+          <Skeleton v-if="isSiteLoading" class="h-[540px] w-full"/>
+          <ElectricityPriceCard v-else />
+        </div>
+
+        <div class="col-span-2">
+          <Skeleton v-if="isSiteLoading" class="h-[540px] w-full"/>
+          <StorageChargeDischargeCard v-else :assets="storageAssets" />
         </div>
 
         <!-- Cost Tracking -->
@@ -72,15 +82,7 @@
 <!--        </Card>-->
 
 <!--        &lt;!&ndash; Electricity Price Chart &ndash;&gt;-->
-<!--        <Card>-->
-<!--          <CardHeader>-->
-<!--            <CardTitle>Electricity Price</CardTitle>-->
-<!--            <CardDescription>Last 24 hours (15-min resolution)</CardDescription>-->
-<!--          </CardHeader>-->
-<!--          <CardContent>-->
-<!--            <ElectricityPriceChartContainer :site-id="siteId" height="400px" />-->
-<!--          </CardContent>-->
-<!--        </Card>-->
+
 
 <!--        &lt;!&ndash; Assets List (full width) &ndash;&gt;-->
 <!--        <Card class="md:col-span-2 lg:col-span-3">-->
@@ -127,6 +129,10 @@ import {Skeleton} from "@/components/ui/skeleton";
 import StorageStateCard from "@/components/dashboard/cards/StorageStateCard.vue";
 import {type Asset, AssetType} from "@/models";
 import HeatConsumptionCard from "@/components/dashboard/cards/HeatConsumptionCard.vue";
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
+import ElectricityPriceChartContainer from "@/components/charts/containers/ElectricityPriceChartContainer.vue";
+import ElectricityPriceCard from "@/components/dashboard/cards/ElectricityPriceCard.vue";
+import StorageChargeDischargeCard from "@/components/dashboard/cards/StorageChargeDischargeCard.vue";
 
 const props = defineProps<{
   siteId: string;
