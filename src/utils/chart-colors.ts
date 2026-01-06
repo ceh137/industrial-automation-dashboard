@@ -16,7 +16,7 @@ export function getChartColors(): string[] {
 
 export function getChartColor(index: number): string {
     const colors = getChartColors()
-    return colors[index % colors.length]
+    return colors[index % colors.length] || 'rgb(59, 130, 246)'
 }
 
 // Specific colors for different chart types
@@ -29,11 +29,4 @@ export const CHART_COLORS = {
     purple: 'rgb(168, 85, 247)', // Purple
     orange: 'rgb(249, 115, 22)', // Orange
     teal: 'rgb(20, 184, 166)', // Teal
-}
-
-// Get CSS variable value from the DOM
-export function getCssVariable(variable: string): string {
-    if (typeof window === 'undefined')
-        return ''
-    return getComputedStyle(document.documentElement).getPropertyValue(variable).trim()
 }

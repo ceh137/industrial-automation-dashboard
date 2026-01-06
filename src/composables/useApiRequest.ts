@@ -46,6 +46,7 @@ export function useApiRequest<T>(apiCall: () => ResultAsync<T, ApiError>, option
         isError,
         error,
         data,
-        refetch: execute, // Allow manual refetch
+        // allows manual refetch
+        refetch: execute,
     }
 }

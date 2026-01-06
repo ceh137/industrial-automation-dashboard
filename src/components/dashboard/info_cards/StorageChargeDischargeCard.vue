@@ -4,7 +4,7 @@ import type { Asset, StorageChargeDischarge } from '@/models'
 import { DateTime, Duration } from 'luxon'
 import { computed, onMounted, ref, watch } from 'vue'
 import { getPlannedStorageChargeDischarge, getStorageChargeDischarge } from '@/api'
-import TimeSeriesChart from '@/components/charts/base/TimeSeriesChart.vue'
+import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
 import CardFilters from '@/components/dashboard/filters/CardFilters.vue'
 import CardTimeRangeSelect from '@/components/dashboard/filters/CardTimeRangeSelect.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
@@ -19,35 +19,41 @@ const props = defineProps<{
 }>()
 
 const startDate = ref(DateTime.now().minus(Duration.fromObject({ days: 7 })))
+// so that we show forecast from the start
 const endDate = ref(DateTime.now().plus(Duration.fromObject({ days: 2 })))
 
-const selectedAssetName = ref<string>(props.assets[0]?.name || '')
+const selectedAssetName = ref<string | undefined>(props.assets[0]?.name)
 
 const selectedAsset = computed(() =>
+    // component won't run without assets (special state will be shown)
     props.assets.find(asset => asset.name === selectedAssetName.value) || props.assets[0],
 )
 
-const now = computed(() => DateTime.now())
-
 const startDateHistorical = computed(() => {
+    if (startDate.value > DateTime.now()) {
+        return DateTime.now()
+    }
     return startDate.value
 })
 
 const endDateHistorical = computed(() => {
-    if (endDate.value > now.value) {
-        return now.value
+    if (endDate.value > DateTime.now()) {
+        return DateTime.now()
     }
     return endDate.value
 })
 
 const startDatePlanned = computed(() => {
-    if (startDate.value < now.value) {
-        return now.value
+    if (startDate.value < DateTime.now()) {
+        return DateTime.now()
     }
     return startDate.value
 })
 
 const endDatePlanned = computed(() => {
+    if (endDate.value < DateTime.now()) {
+        return DateTime.now()
+    }
     return endDate.value
 })
 
@@ -59,7 +65,7 @@ const {
     refetch: refetchHistorical,
 } = useApiRequest(
     () => getStorageChargeDischarge(
-        selectedAsset.value?.id || '',
+        selectedAsset.value?.id || "",
         startDateHistorical.value,
         endDateHistorical.value,
     ),
@@ -74,7 +80,7 @@ const {
     refetch: refetchPlanned,
 } = useApiRequest(
     () => getPlannedStorageChargeDischarge(
-        selectedAsset.value?.id || '',
+        selectedAsset.value?.id || "",
         startDatePlanned.value,
         endDatePlanned.value,
     ),
@@ -107,10 +113,10 @@ const errors = computed(() => {
 const chargeDischargeChartSeries = computed<ChartSeries[]>(() => {
     const series: ChartSeries[] = []
 
-    const dischargeColor = 'rgb(239, 68, 68)' // Red
-    const chargeColor = 'rgb(34, 197, 94)' // Green
+    const dischargeColor = 'rgb(239, 68, 68)'
+    const chargeColor = 'rgb(34, 197, 94)'
 
-    // Helper to make color lighter for planned data
+    // makes color lighter for planned part of series
     const adjustColorForPlanned = (color: string) => {
         const rgb = color.match(/\d+/g)?.map(Number)
         if (!rgb || rgb.length < 3)

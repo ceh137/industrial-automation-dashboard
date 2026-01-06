@@ -8,7 +8,7 @@ import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { computed, onMounted, ref } from 'vue'
 import VChart from 'vue-echarts'
-import TimeSeriesChart from '@/components/charts/base/TimeSeriesChart.vue'
+import TimeSeriesChart from '@/components/charts/TimeSeriesChart.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import Skeleton from '@/components/ui/skeleton/Skeleton.vue'
@@ -21,7 +21,6 @@ const props = defineProps<{
     historicalError?: ApiError
 }>()
 
-// Register ECharts components
 use([
     CanvasRenderer,
     GaugeChart,
@@ -63,10 +62,10 @@ const alertLevel = computed(() => {
 const gaugeColor = computed(() => {
     const soc = props.storageState.state_of_charge_percent
     if (soc < 20)
-        return '#ef4444' // Red
+        return '#ef4444'
     if (soc > 90)
-        return '#eab308' // Yellow
-    return '#22c55e' // Green
+        return '#eab308'
+    return '#22c55e'
 })
 
 const gaugeOption = computed(() => ({
@@ -164,7 +163,7 @@ const historicalSeries = computed<ChartSeries[]>(() => {
             })),
             type: 'area',
             lineStyle: 'solid',
-            color: CHART_COLORS.teal, // Teal
+            color: CHART_COLORS.teal,
         },
     ]
 })

@@ -1,7 +1,3 @@
-/**
- * API Error types for neverthrow integration
- */
-
 import type { HTTPValidationError } from '@/models'
 
 export enum ApiErrorType {
@@ -39,7 +35,6 @@ export function createApiError(
 }
 
 export function parseApiError(error: unknown): ApiError {
-    // Handle FetchError from ofetch
     if (error && typeof error === 'object' && 'statusCode' in error) {
         const statusCode = (error as any).statusCode as number
         const data = (error as any).data
@@ -99,7 +94,6 @@ export function parseApiError(error: unknown): ApiError {
         }
     }
 
-    // Handle network errors
     if (error instanceof TypeError && error.message.includes('fetch')) {
         return createApiError(
             ApiErrorType.NETWORK_ERROR,
@@ -110,7 +104,6 @@ export function parseApiError(error: unknown): ApiError {
         )
     }
 
-    // Handle unknown errors
     const message = error instanceof Error ? error.message : 'An unknown error occurred'
     return createApiError(ApiErrorType.UNKNOWN_ERROR, message, undefined, undefined, error)
 }

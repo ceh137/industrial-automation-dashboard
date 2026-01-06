@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChartSeries } from '@/composables/useChartOptions'
+import type { ChartSeries } from '@/composables/useChartOptions.ts'
 import { BarChart, LineChart } from 'echarts/charts'
 import {
     DataZoomComponent,
@@ -12,7 +12,7 @@ import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { computed, ref } from 'vue'
 import VChart from 'vue-echarts'
-import { useChartOptions } from '@/composables/useChartOptions'
+import { useChartOptions } from '@/composables/useChartOptions.ts'
 
 const props = withDefaults(
     defineProps<{
@@ -30,7 +30,6 @@ const props = withDefaults(
     },
 )
 
-// Register ECharts components
 use([
     CanvasRenderer,
     LineChart,

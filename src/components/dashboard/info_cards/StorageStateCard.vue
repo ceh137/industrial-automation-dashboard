@@ -2,7 +2,7 @@
 import type { Asset } from '@/models/models.ts'
 import { DateTime, Duration } from 'luxon'
 import { computed, ref } from 'vue'
-import StorageStateCardTab from '@/components/dashboard/cards/StorageStateCardTab.vue'
+import StorageStateCardTab from '@/components/dashboard/info_cards/StorageStateCardTab.vue'
 import ApiErrorAlert from '@/components/errors/ApiErrorAlert.vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -42,7 +42,6 @@ const firstError = computed(() => {
             <CardDescription>Current storage level and alerts</CardDescription>
         </CardHeader>
         <CardContent>
-            <!-- Loading State -->
             <div v-if="isLoading" class="space-y-4">
                 <div class="flex gap-2">
                     <Skeleton v-for="i in assets.length" :key="i" class="h-9 w-24" />
@@ -60,10 +59,16 @@ const firstError = computed(() => {
                 </div>
             </div>
 
-            <!-- Error State -->
             <ApiErrorAlert v-else-if="isError && firstError" :error="firstError" />
 
-            <!-- Content -->
+            <div v-else-if="assets.length === 0" class="flex items-center justify-center h-[420px] text-muted-foreground">
+                <div class="text-center">
+                    <p class="text-sm">
+                        No storage assets available
+                    </p>
+                </div>
+            </div>
+
             <Tabs v-else-if="assets" :default-value="assets[0]?.id">
                 <TabsList class="flex flex-wrap gap-1 h-auto w-fit">
                     <TabsTrigger

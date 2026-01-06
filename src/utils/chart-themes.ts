@@ -1,8 +1,3 @@
-/**
- * Dark Industrial Theme for ECharts
- * Uses actual RGB colors since ECharts doesn't support CSS variables
- */
-
 export const darkIndustrialTheme = {
     // Background and text colors
     backgroundColor: 'transparent',
@@ -87,32 +82,4 @@ export const darkIndustrialTheme = {
             color: 'rgb(250, 250, 250)',
         },
     },
-}
-
-export function getGridStyle() {
-    return {
-        top: '15%',
-        left: '3%',
-        right: '4%',
-        bottom: '10%',
-        containLabel: true,
-    }
-}
-
-export function getTooltipStyle() {
-    return {
-        trigger: 'axis' as const,
-        backgroundColor: 'hsl(var(--card))',
-        borderColor: 'hsl(var(--border))',
-        borderWidth: 1,
-        textStyle: {
-            color: 'hsl(var(--foreground))',
-        },
-        axisPointer: {
-            type: 'cross' as const,
-            crossStyle: {
-                color: 'hsl(var(--muted-foreground))',
-            },
-        },
-    }
 }

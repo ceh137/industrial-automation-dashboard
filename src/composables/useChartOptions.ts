@@ -253,29 +253,28 @@ export function useChartOptions(config: {
                     symbolSize: 6,
                     symbol: 'circle',
                     showSymbol: false,
-                    areaStyle:
-            series.type === 'area'
-                ? {
-                        opacity: 0.2,
-                    }
-                : undefined,
-                    emphasis: {
-                        focus: 'series' as const,
-                        itemStyle: {
-                            borderWidth: 2,
-                            borderColor: '#fff',
-                        },
-                        lineStyle: {
-                            width: 3,
-                        },
-                        areaStyle:
-              series.type === 'area'
-                  ? {
-                          opacity: 0.2, // Keep same opacity on hover
-                      }
-                  : undefined,
-                    },
-                }
+                    areaStyle: series.type === 'area'
+                            ? {
+                                    opacity: 0.2,
+                                }
+                            : undefined,
+                                emphasis: {
+                                    focus: 'series' as const,
+                                    itemStyle: {
+                                        borderWidth: 2,
+                                        borderColor: '#fff',
+                                    },
+                                    lineStyle: {
+                                        width: 3,
+                                    },
+                                    areaStyle:
+                          series.type === 'area'
+                              ? {
+                                      opacity: 0.2,
+                                  }
+                              : undefined,
+                                },
+                            }
             }),
         }
     })

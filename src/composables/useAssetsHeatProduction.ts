@@ -21,6 +21,7 @@ export function useAssetsHeatProductionHistoricalData(assets: Ref<Asset[]> | Ass
         errors.value = {}
         data.value = {}
 
+        // todo: remove in prod
         await new Promise(resolve => setTimeout(resolve, 500))
 
         const promises = assetsRef.value.map(async (asset) => {
@@ -79,6 +80,7 @@ export function useAssetsHeatProductionPlannedData(assets: Ref<Asset[]> | Asset[
         errors.value = {}
         data.value = {}
 
+        // todo: remove in prod
         await new Promise(resolve => setTimeout(resolve, 500))
 
         const promises = assetsRef.value.map(async (asset) => {

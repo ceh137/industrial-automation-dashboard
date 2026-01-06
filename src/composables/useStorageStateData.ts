@@ -18,6 +18,7 @@ export function useStorageStateData(assets: Ref<Asset[]> | Asset[]) {
         errors.value = {}
         data.value = {}
 
+        // todo: remove in prod
         await new Promise(resolve => setTimeout(resolve, 500))
 
         const promises = assetsRef.value.map(async (asset) => {
@@ -71,6 +72,7 @@ export function useStorageStateHistoricalData(assets: Ref<Asset[]> | Asset[], st
         errors.value = {}
         data.value = {}
 
+        // todo: remove in prod
         await new Promise(resolve => setTimeout(resolve, 1000))
 
         const promises = assetsRef.value.map(async (asset) => {

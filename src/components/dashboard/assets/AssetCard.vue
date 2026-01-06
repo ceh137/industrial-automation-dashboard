@@ -33,7 +33,6 @@ function startEdit() {
     isEditing.value = true
 }
 
-// Format asset type for display
 const assetTypeLabel = computed(() => {
     return props.asset.type
         .split('_')
@@ -41,7 +40,6 @@ const assetTypeLabel = computed(() => {
         .join(' ')
 })
 
-// Format capacity with unit
 const capacityLabel = computed(() => {
     if (props.asset.capacity === null)
         return null
@@ -50,14 +48,12 @@ const capacityLabel = computed(() => {
     return `${props.asset.capacity} ${unit}`
 })
 
-// Format efficiency as percentage
 const efficiencyLabel = computed(() => {
     if (props.asset.efficiency === null)
         return null
     return `${(props.asset.efficiency * 100).toFixed(1)}%`
 })
 
-// Format cost
 const costLabel = computed(() => {
     if (props.asset.cost_per_mwh === null)
         return null
@@ -84,6 +80,7 @@ async function onUpdateFormSubmission(data: AssetUpdate) {
         (err) => {
             submissionError.value = err
             isSubmissionError.value = true
+            isSubmitting.value = false
         },
     )
 }
@@ -95,9 +92,7 @@ async function onUpdateFormSubmission(data: AssetUpdate) {
         :class="[assetStyle.borderColor, isEditing ? 'bg-accent/30' : 'hover:bg-accent/50']"
     >
         <div class="p-4">
-            <!-- View Mode -->
             <template v-if="!isEditing">
-                <!-- Header with name and icon -->
                 <div class="flex items-start justify-between mb-1">
                     <div class="flex-1">
                         <h3 class="font-semibold text-base">
@@ -120,7 +115,6 @@ async function onUpdateFormSubmission(data: AssetUpdate) {
                     </div>
                 </div>
 
-                <!-- Metrics Grid -->
                 <div v-if="hasMetricsLabel" class="grid grid-cols-3 gap-4 mt-4">
                     <div v-if="capacityLabel" class="space-y-1">
                         <div class="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -151,7 +145,6 @@ async function onUpdateFormSubmission(data: AssetUpdate) {
                 </div>
             </template>
 
-            <!-- Edit Mode -->
             <AssetForm
                 v-else
                 :is-submitting="isSubmitting"
